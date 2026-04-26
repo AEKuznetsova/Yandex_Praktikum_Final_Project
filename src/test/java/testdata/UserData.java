@@ -2,6 +2,7 @@ package testdata;
 
 import io.qameta.allure.Allure;
 import io.qameta.allure.Step;
+import io.restassured.response.Response;
 import lombok.Getter;
 import pojo.UserRequestBody;
 import pojo.UserResponseBody;
@@ -33,13 +34,23 @@ public class UserData extends RandomData {
 
     // Получить имя пользователя
     public String getUserName() {
-        return httpManager.httpPost(URL_API_USER_LOGIN, userDataBody).as(UserResponseBody.class).getUser().getName();
+        Response loginResponse = httpManager.httpPost(URL_API_USER_LOGIN, userDataBody);
+
+        String name = loginResponse.jsonPath().getString("user.name");
+
+        if (name == null) {
+            name = loginResponse.jsonPath().getString("[0].user.name");
+        }
+
+        return name;
     }
 
     // Получить токен пользователя
     public void collectUserToken() {
-        this.userToken =
-                response.body().as(UserResponseBody.class).getAccess_token() != null ?
-                        response.body().as(UserResponseBody.class).getAccess_token().getAccess_token() : null;
+        userToken = response.jsonPath().getString("access_token.access_token");
+
+        if (userToken == null) {
+            userToken = response.jsonPath().getString("[0].access_token.access_token");
+        }
     }
 }

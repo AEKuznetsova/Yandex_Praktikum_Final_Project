@@ -8,6 +8,8 @@ import io.restassured.config.RestAssuredConfig;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
+import io.restassured.RestAssured;
+import io.restassured.parsing.Parser;
 import java.nio.charset.StandardCharsets;
 import java.util.Map;
 import static io.restassured.RestAssured.given;
@@ -17,6 +19,7 @@ public class HttpManager {
 
     public HttpManager(String baseUrl) {
         RestAssured.baseURI = baseUrl;
+        RestAssured.defaultParser = Parser.JSON;
     }
 
     private RestAssuredConfig getConfig() {

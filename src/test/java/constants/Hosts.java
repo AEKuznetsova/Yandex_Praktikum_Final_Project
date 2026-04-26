@@ -1,7 +1,7 @@
 package constants;
 
 public class Hosts {
-    public static final String HOMEPAGE_URL = "https://qa-desk.stand.praktikum-services.ru";
+    public static final String HOMEPAGE_URL = "https://qa-desk.education-services.ru";
     public static final String URL_REGISTRATION_PAGE = String.format("%s/regiatration", HOMEPAGE_URL);
     public static final String URL_LOGIN_PAGE = String.format("%s/login", HOMEPAGE_URL);
     public static final String URL_API_ENDPOINT = "/api";

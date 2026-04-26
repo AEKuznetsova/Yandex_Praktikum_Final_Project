@@ -67,8 +67,14 @@ public class AdvertData extends RandomData {
 
     // Собрать id объявлений
     public void collectAdvertIds() {
-        if (response.body().as(AdvertBody.class).getId() != null) {
-            advertsIdList.add(response.body().as(AdvertBody.class).getId());
+        Integer advertId = response.jsonPath().getInt("id");
+
+        if (advertId == null) {
+            advertId = response.jsonPath().getInt("[0].id");
+        }
+
+        if (advertId != null) {
+            advertsIdList.add(advertId);
         }
     }
 }

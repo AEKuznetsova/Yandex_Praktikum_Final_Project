@@ -18,8 +18,8 @@ public class AdvertSteps extends AdvertTest {
     }
 
     @After(value = "@makeAdvert")
-    public void deleteAdvertUi() {
-        deleteAdvert(UI);
+    public void deleteAdvertApiAfterUiCreation() {
+        deleteAdvert(API);
     }
 
     @After(value = "@renewAdvert")
